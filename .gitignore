@@ -1,0 +1,22 @@
+# Credentials and machine-local settings
+.env
+.env.*
+credentials/
+.vercel/
+.DS_Store
+node_modules/
+*.log
+
+# Personal documents, exports and working artifacts
+output/
+tmp/
+.superpowers/
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.heic
+*backup*.json
+docs/deployment.json
+docs/verification.md

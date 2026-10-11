@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Resume Studio — 応募書類を、自分らしく。</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="styles/app.css">
+  <link rel="stylesheet" href="styles/document.css">
+  <script defer src="src/model.js"></script>
+  <script defer src="src/backup.js"></script>
+  <script defer src="src/storage.js"></script>
+  <script defer src="src/save-controller.js"></script>
+  <script defer src="src/session-lock.js"></script>
+  <script defer src="src/photo.js"></script>
+  <script defer src="src/editor.js"></script>
+  <script defer src="src/document.js"></script>
+  <script defer src="src/pagination.js"></script>
+  <script defer src="src/print.js"></script>
+  <script defer src="src/app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <a class="brand" href="./index.html" aria-label="Resume Studio"><span class="brand-mark" aria-hidden="true">R</span><span>Resume <strong>Studio</strong><small>応募書類を、自分らしく。</small></span></a>
+    <div class="header-actions"><span class="local-badge">このブラウザに保存</span><button id="export-backup" type="button" disabled title="すべての職種をJSONファイルに書き出します">バックアップ</button><button id="import-backup" type="button" disabled title="バックアップの職種を追加します。既存の書類は残ります">読み込み</button><button id="print-document" class="primary" type="button" disabled title="選択中の書類を印刷画面でPDFに保存します">PDFに保存</button></div>
+  </header>
+  <div class="status-bar"><p id="save-status" role="status" aria-live="polite">保存内容を読み込んでいます…</p><button id="retry-save" type="button" hidden>再試行</button></div>
+  <p id="session-notice" class="notice" role="status" hidden></p>
+  <p id="app-error" class="error-banner" role="alert" hidden></p>
+  <p id="output-status" class="notice app-chrome" role="status" aria-live="polite" hidden></p>
+  <input id="backup-file" class="app-chrome" type="file" accept=".json,application/json" aria-label="読み込むバックアップファイル" hidden>
+  <main class="workspace" data-view="input">
+    <aside class="sidebar" aria-label="職種別の書類">
+      <div class="sidebar-heading"><h1>職種別の書類</h1><span id="role-count">0</span></div>
+      <p class="muted">応募先に合わせて、伝え方を。</p>
+      <button type="button" class="primary add-role" id="add-role" disabled>＋ 職種を追加</button>
+      <nav id="role-list" aria-label="職種一覧"></nav>
+      <details class="storage-help"><summary>保存とPDFについて</summary><p>本文・写真・書式は、このMacの利用ブラウザ内に保存します。外部サービスには送信しません。</p><p>ブラウザのデータ削除やプロファイル変更の前に「バックアップ」でJSONを書き出してください。「読み込み」は職種を追加する方式です。</p><p>PDFは選択中の書類だけが対象です。印刷画面でA4・倍率100%・余白なし・ヘッダーとフッターOFFを選び、「PDFに保存」します。</p></details>
+    </aside>
+    <div class="mobile-view" role="group" aria-label="作業表示"><button type="button" data-view="input" aria-pressed="true">入力</button><button type="button" data-view="preview" aria-pressed="false">プレビュー</button></div>
+    <section class="editor-panel" aria-label="書類の編集">
+      <div class="panel-top"><div><span class="eyebrow">YOUR DOCUMENTS</span><h2 id="selected-role-name">はじめの一歩</h2></div><span class="paper-badge">A4・縦</span></div>
+      <div id="document-tabs" class="document-tabs" role="tablist" aria-label="書類の種類"><button id="resume-tab" type="button" role="tab" aria-selected="true" aria-controls="editor" data-kind="resume">履歴書</button><button id="career-tab" type="button" role="tab" aria-selected="false" aria-controls="editor" data-kind="career" tabindex="-1">職務経歴書</button></div>
+      <div id="role-actions" class="role-actions" hidden><button id="rename-role" type="button">名前を変更</button><button id="duplicate-role" type="button">複製</button><button id="delete-role" class="danger" type="button">削除</button></div>
+      <div id="editor" role="tabpanel" aria-labelledby="resume-tab"></div>
+    </section>
+    <section class="preview-panel" aria-label="印刷プレビュー">
+      <div class="preview-heading"><div><span class="eyebrow">PRINT PREVIEW</span><h2>仕上がりを確認</h2></div><span class="paper-badge">A4</span></div>
+      <div id="preview-status" class="muted" role="status">職種を追加するとプレビューを表示します。</div>
+      <div id="preview"></div>
+    </section>
+  </main>
+  <dialog id="role-dialog"><form id="role-form"><h2 id="role-dialog-title">職種を追加</h2><p class="muted">この職種専用の履歴書と職務経歴書を作ります。</p><label class="field">職種名<input name="role-name" autocomplete="off" required placeholder="例：広告運用、CRM"></label><p id="role-dialog-error" class="error-text" role="alert"></p><div class="dialog-actions"><button type="button" id="cancel-role">キャンセル</button><button class="primary" type="submit">保存</button></div></form></dialog>
+</body>
+</html>

@@ -1,0 +1,89 @@
+#preview { position: relative; overflow: auto; padding: 2px 2px 20px; }
+.document-page { box-sizing: border-box; position: relative; width: 210mm; height: 297mm; padding: var(--page-margin, 15mm); margin: 0 auto 20px; background: #fff; color: #111; box-shadow: 0 3px 18px #173b321c; flex: none; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; }
+.document-body { height: 100%; display: flow-root; font-size: var(--font-size, 10.5pt); line-height: var(--line-height, 1.5); }
+.document-block { margin: 0; padding: 0; min-width: 0; font-size: inherit; line-height: inherit; letter-spacing: normal; }
+.document-text { white-space: pre-wrap; overflow-wrap: anywhere; word-break: normal; min-width: 0; }
+.document-title { font-size: 1.6em; font-weight: 700; text-align: center; padding-bottom: 5mm; }
+.document-career-title { font-size: 1.75em; font-weight: 700; letter-spacing: .1em; padding-bottom: 3mm; }
+.document-career-date { text-align: right; color: #444; font-size: .9em; padding: 0 0 1mm; }
+.document-career-name { text-align: right; font-size: 1.1em; padding: 0 0 3mm; }
+.document-heading { font-size: 1.12em; font-weight: 700; border-bottom: .5pt solid #aaa; padding: 5mm 0 1.5mm; }
+.document-company-company { font-size: 1.15em; font-weight: 700; padding: 4mm 0 1mm; }
+.document-company-period, .document-company-position { color: #444; font-size: .95em; padding: 0 0 1mm; }
+.document-subheading { font-size: 1em; font-weight: 700; padding: 3mm 0 .5mm; }
+.document-skill-name { font-size: 1.05em; font-weight: 700; padding: 3mm 0 .7mm; }
+.document-skill-description { font-size: 1em; font-weight: 400; color: #333; padding: 0 0 1mm; }
+.document-body > .document-company-company:first-child,
+.document-body > .document-heading:first-child,
+.document-body > .document-subheading:first-child,
+.document-body > .document-skill-name:first-child { padding-top: 0; }
+.document-paragraph { padding: 2mm 0; }
+.document-row, .document-profile { display: grid; grid-template-columns: 25mm minmax(0, 1fr); border: 1px solid #444; }
+.document-date-cell, .document-label-cell, .document-body-cell { padding: 2mm; }
+.document-date-cell, .document-label-cell { border-right: 1px solid #444; }
+.document-label-cell { font-weight: 500; }
+.document-photo { padding: 3mm 0; text-align: right; }
+.document-photo img { display: inline-block; width: 30mm; height: 40mm; object-fit: cover; vertical-align: top; }
+.document-resume .document-title { text-align: left; font-size: 1.6em; font-weight: 400; letter-spacing: .35em; padding: 0; }
+.document-resume-date { text-align: right; font-size: .85em; padding: 0; }
+.document-resume-profile { padding-bottom: 1mm; }
+.document-resume-header { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: 5mm; padding-bottom: 4mm; }
+.document-resume-header > .document-resume-date { grid-column: 2; }
+.document-profile-top { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; }
+.document-profile-top.has-photo { grid-template-columns: minmax(0, 1fr) 30mm; gap: 5mm; }
+.document-profile-top > .document-photo { grid-column: 2; padding: 0; }
+.document-profile-identity { border: .7pt solid #111; }
+.document-profile-top.has-photo .document-profile-identity { min-height: 40mm; box-sizing: border-box; display: flex; flex-direction: column; }
+.document-profile-identity > .document-profile:last-child { margin-top: auto; }
+.document-resume .document-profile { display: block; border: 0; padding: 1.8mm 2.5mm; }
+.document-resume .document-profile + .document-profile { border-top: .45pt solid #111; }
+.document-resume .document-profile .document-label-cell { border: 0; padding: 0 0 .6mm; font-size: 8pt; font-weight: 400; }
+.document-resume .document-profile .document-body-cell { padding: 0; }
+.document-resume .document-profile[data-block-id$="-profile-name"] .document-body-cell { font-size: 16pt; }
+.document-resume-profile .document-profile[data-block-id$="-profile-kana"],
+.document-resume-profile .document-profile[data-block-id$="-profile-addressKana"] { display: grid; grid-template-columns: 15mm minmax(0, 1fr); align-items: baseline; padding: 1mm 2.5mm; line-height: 1.4; }
+.document-resume-profile .document-profile[data-block-id$="-profile-kana"] .document-label-cell,
+.document-resume-profile .document-profile[data-block-id$="-profile-addressKana"] .document-label-cell { padding: 0; }
+.document-resume-profile .document-profile[data-block-id$="-profile-name"] { display: grid; grid-template-columns: 15mm minmax(0, 1fr); align-items: baseline; }
+.document-resume-profile .document-profile[data-block-id$="-profile-name"] .document-label-cell { padding: 0; }
+.document-resume-profile .document-profile-identity.has-paired-names { display: grid; grid-template-columns: calc(15mm + 2.5mm) fit-content(40%) minmax(0, 1fr); grid-template-rows: auto auto minmax(0, 1fr); }
+.document-resume-profile .has-paired-names > .document-profile { grid-column: 1 / -1; margin-top: 0; }
+.document-resume-profile .has-paired-names > .document-profile[data-block-id$="-profile-kana"],
+.document-resume-profile .has-paired-names > .document-profile[data-block-id$="-profile-name"] { grid-template-columns: subgrid; }
+.document-resume-profile .has-paired-names > .document-profile[data-block-id$="-profile-birthday"] { align-self: end; }
+.document-resume-profile .has-paired-names > .document-profile[data-block-id$="-profile-kana"] .document-body-cell,
+.document-resume-profile .has-paired-names > .document-profile[data-block-id$="-profile-name"] .document-body-cell { grid-column: 2 / 4; display: grid; grid-template-columns: subgrid; }
+.document-resume-profile .has-paired-names .document-body-cell > span { min-width: 0; white-space: break-spaces; }
+.document-profile-contact { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 3fr); border: .7pt solid #111; margin-top: 3mm; }
+.document-profile-contact > :only-child { grid-column: 1 / -1; }
+.document-contact-channels:not(:only-child) { border-left: .45pt solid #111; }
+.document-resume-table-heading, .document-resume-row { display: grid; grid-template-columns: 16mm 12mm minmax(0, 1fr); border: .7pt solid #111; font-weight: 400; }
+.document-resume-table-heading { margin-top: 4mm; font-size: 9pt; text-align: center; }
+.document-resume-table-heading > *, .document-resume-row > * { box-sizing: border-box; min-height: 8mm; padding: 1.4mm 2mm; }
+.document-resume-table-heading > :not(:last-child), .document-resume-row > :not(:last-child) { border-right: .45pt solid #111; }
+.document-resume-row:has(+ .document-resume-row) { border-bottom-width: .45pt; }
+.document-resume-table-heading:has(+ .document-resume-row) { border-bottom-width: .45pt; }
+.document-resume-table-heading + .document-resume-row, .document-resume-row + .document-resume-row { border-top: 0; }
+.document-year-cell, .document-month-cell { text-align: center; }
+.document-resume-row.has-custom-date .document-date-cell { grid-column: 1 / 3; }
+.document-resume-row[data-alignment="center"] .document-body-cell { text-align: center; }
+.document-resume-row[data-alignment="right"] .document-body-cell { text-align: right; }
+.document-resume-text-heading { margin-top: 4mm; border: .7pt solid #111; padding: 1.4mm 2mm; font-size: 9pt; font-weight: 400; }
+.document-resume-text { border: .7pt solid #111; padding: 2mm 2.5mm; }
+.document-resume-text-heading + .document-resume-text { border-top: 0; }
+.document-resume .document-body > .document-resume-table-heading:first-child,
+.document-resume .document-body > .document-resume-text-heading:first-child { margin-top: 0; }
+.document-page-number { position: absolute; bottom: 4mm; left: 0; width: 100%; text-align: center; color: #555; font-size: 8pt; line-height: 1.2; }
+.document-measure { position: absolute; top: 0; left: 0; width: 210mm; visibility: hidden; pointer-events: none; }
+@media screen and (max-width: 1000px) {
+  /* Keep physical dimensions measurable while the input view is active. */
+  .workspace[data-view="input"] .preview-panel { display: block; position: fixed; left: -10000px; top: 0; width: 210mm; visibility: hidden; pointer-events: none; }
+}
+@page { size: A4 portrait; margin: 0; }
+@media print {
+  html, body { margin: 0 !important; padding: 0 !important; width: auto !important; height: auto !important; min-height: 0 !important; max-height: none !important; overflow: visible !important; transform: none !important; background: #fff !important; }
+  .app-chrome, .app-header, .status-bar, .sidebar, .editor-panel, .mobile-view, .preview-heading, #preview-status, #editor, #role-list, #session-notice, #app-error, dialog, .document-measure { display: none !important; }
+  .workspace, .workspace .preview-panel, #preview { display: block !important; position: static !important; inset: auto !important; width: auto !important; min-width: 0 !important; max-width: none !important; height: auto !important; min-height: 0 !important; max-height: none !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; transform: none !important; visibility: visible !important; contain: none !important; }
+  .document-page { break-after: page; break-inside: avoid; box-shadow: none; margin: 0; }
+  .document-page:last-child { break-after: auto; }
+}
