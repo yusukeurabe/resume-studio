@@ -9,23 +9,30 @@
     return { id, type, heading: '', text: '', date: '', breakBefore: false, keepWithNext: false, image: null, ...values };
   }
 
+  // Date inputs store YYYY-MM-DD; show it the way Japanese documents write dates.
+  // Free-form text is kept as entered.
+  function displayDate(value) {
+    const parts = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+    return parts ? `${parts[1]}年${Number(parts[2])}月${Number(parts[3])}日` : value;
+  }
+
   function build(role, kind) {
     if (!['resume', 'career'].includes(kind)) throw new TypeError('書類の種類が不正です。');
     const source = role[kind], hidden = new Set(source.hiddenFields), result = [];
     const prefix = `${role.id}-${kind}`;
     if (kind === 'career' && !hidden.has('title') && source.title) result.push(block(`${prefix}-title`, kind === 'career' ? 'career-title' : 'title', { text: source.title, keepWithNext: true }));
-    if (kind === 'career' && !hidden.has('date') && source.date) result.push(block(`${prefix}-date`, kind === 'career' ? 'career-date' : 'resume-date', { text: source.date, keepWithNext: true }));
+    if (kind === 'career' && !hidden.has('date') && source.date) result.push(block(`${prefix}-date`, kind === 'career' ? 'career-date' : 'resume-date', { text: displayDate(source.date), keepWithNext: true }));
     const fields = kind === 'resume'
       ? [['kana', 'ふりがな'], ['name', '氏名'], ['birthday', '生年月日'], ['addressKana', 'ふりがな'], ['address', '現住所'], ['phone', '電話番号'], ['email', 'メールアドレス']]
       : [['name', '氏名']];
     const rows = [];
     for (const [key, label] of fields) {
-      if (!hidden.has(key) && role.profile[key]) (kind === 'resume' ? rows : result).push(block(`${prefix}-profile-${key}`, kind === 'career' ? 'career-name' : 'profile', { heading: kind === 'career' ? '' : label, text: role.profile[key], keepWithNext: kind === 'career', ...(kind === 'resume' ? { field: key } : {}) }));
+      if (!hidden.has(key) && role.profile[key]) (kind === 'resume' ? rows : result).push(block(`${prefix}-profile-${key}`, kind === 'career' ? 'career-name' : 'profile', { heading: kind === 'career' ? '' : label, text: key === 'birthday' ? displayDate(role.profile[key]) : role.profile[key], keepWithNext: kind === 'career', ...(kind === 'resume' ? { field: key } : {}) }));
     }
     if (kind === 'resume') {
       const image = !hidden.has('photo') && role.profile.photo ? { ...role.profile.photo } : null;
       const text = !hidden.has('title') ? source.title : '';
-      const date = !hidden.has('date') ? source.date : '';
+      const date = !hidden.has('date') ? displayDate(source.date) : '';
       if (text || date || rows.length || image) result.push(block(`${prefix}-profile`, 'resume-profile', { text, date, rows, image }));
     }
     for (const sourceBlock of source.blocks) {

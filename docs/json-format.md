@@ -24,7 +24,7 @@
 | `resume` / `career` | 履歴書 / 職務経歴書 |
 
 - `id` は、職種・ブロック・行・小見出しのすべてを通して、ファイル内で重複させない。
-- `birthday` は `YYYY-MM-DD`。
+- `birthday` は `YYYY-MM-DD`。書類には「1995年4月1日」の形で表示される。
 - `photo` は `null` にする。写真はアプリの画面から追加する。
 - `kana` と `name` は、姓と名の間に空白を1つ入れると位置がそろう。
 
@@ -33,7 +33,7 @@
 | 項目 | 値 |
 |---|---|
 | `title` | 書類の題名 |
-| `date` | 作成日 `YYYY-MM-DD` |
+| `date` | 作成日 `YYYY-MM-DD`。書類には「2026年1月1日」の形で表示される |
 | `style` | `fontSize` 9〜14、`lineHeight` 1.2〜2、`margin` 10〜25（すべて数値）。標準は 10.5 / 1.5 / 15 |
 | `hiddenFields` | 隠す項目名の配列。`title` `date` `name` `kana` `birthday` `address` `addressKana` `phone` `email` `photo`。なければ `[]` |
 | `blocks` | ブロックの配列。並び順がそのまま書類の順序になる |
