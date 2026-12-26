@@ -57,3 +57,7 @@ HTML・CSS・JavaScriptだけで動く静的サイトです。ビルド・サー
 - 初期の設計資料: [`docs/superpowers/`](docs/superpowers/)
 
 `tests/browser-checks.html` は、架空のデータと専用の保存領域を使うブラウザ検証用のページです。
+
+## ライセンス
+
+[MIT License](LICENSE)。著作権表示とライセンス文を残せば、利用・改変・再配布・商用利用ができます。無保証です。
