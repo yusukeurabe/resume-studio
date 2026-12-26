@@ -37,7 +37,7 @@
 
 ## ファイル構成
 
-すべての相対パスの基点は`/Users/yusukeurabe/Projects/dev-apps/resume-studio/`。
+すべての相対パスの基点は`resume-studio/`。
 
 | ファイル | 責務 |
 |---|---|

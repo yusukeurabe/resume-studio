@@ -119,7 +119,7 @@ Word・Excel形式の出力や既存PDFの読み込みも初期版の対象外�
 
 ## 7. 実装構成と起動方式
 
-- 配置先: `/Users/yusukeurabe/Projects/dev-apps/resume-studio/`。
+- 配置先: `resume-studio/`。
 - HTML・CSS・JavaScriptによる静的アプリとし、初期版ではバックエンド、外部フォント、外部CDNを必要としない。
 - データモデル、保存処理、入力UI、ページ分割、印刷、バックアップ処理を分離する。
 - データ構造は職種ID・名前・更新日時と、独立した2種類の書類・書式設定を持つ。

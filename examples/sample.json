@@ -1,0 +1,68 @@
+{
+  "format": "resume-studio",
+  "version": 1,
+  "roles": [
+    {
+      "id": "role-1",
+      "name": "見本（架空の人物）",
+      "updatedAt": "2026-01-01T00:00:00.000Z",
+      "profile": {
+        "name": "見本 花子",
+        "kana": "みほん はなこ",
+        "birthday": "1995-04-01",
+        "address": "〒000-0000 架空県見本市中央1-2-3",
+        "addressKana": "かくうけん みほんし ちゅうおう",
+        "phone": "000-0000-0000",
+        "email": "hanako@example.com",
+        "photo": null
+      },
+      "resume": {
+        "title": "履歴書",
+        "date": "2026-01-01",
+        "style": { "fontSize": 10.5, "lineHeight": 1.5, "margin": 15 },
+        "hiddenFields": [],
+        "blocks": [
+          {
+            "id": "r-history", "kind": "rows", "heading": "学歴・職歴", "visible": true, "breakBefore": false,
+            "rows": [
+              { "id": "r-h1", "date": "", "body": "学歴" },
+              { "id": "r-h2", "date": "2014年4月", "body": "架空大学 経済学部 入学" },
+              { "id": "r-h3", "date": "2018年3月", "body": "架空大学 経済学部 卒業" },
+              { "id": "r-h4", "date": "", "body": "職歴" },
+              { "id": "r-h5", "date": "2018年4月", "body": "架空商事株式会社 入社" },
+              { "id": "r-h6", "date": "", "body": "現在に至る" },
+              { "id": "r-h7", "date": "", "body": "以上" }
+            ]
+          },
+          {
+            "id": "r-license", "kind": "rows", "heading": "資格・免許", "visible": true, "breakBefore": false,
+            "rows": [{ "id": "r-l1", "date": "2016年8月", "body": "普通自動車第一種運転免許 取得" }]
+          },
+          { "id": "r-motive", "kind": "text", "heading": "志望動機・自己PR", "visible": true, "breakBefore": false, "body": "ここに志望動機を書きます。\n改行はそのまま書類に反映されます。" },
+          { "id": "r-wish", "kind": "text", "heading": "本人希望", "visible": true, "breakBefore": false, "body": "貴社の規定に従います。" }
+        ]
+      },
+      "career": {
+        "title": "職務経歴書",
+        "date": "2026-01-01",
+        "style": { "fontSize": 10.5, "lineHeight": 1.5, "margin": 15 },
+        "hiddenFields": [],
+        "blocks": [
+          { "id": "c-summary", "kind": "text", "heading": "職務要約", "visible": true, "breakBefore": false, "body": "架空商事株式会社で法人営業を担当しています。" },
+          {
+            "id": "c-company1", "kind": "company", "heading": "職務経歴", "visible": true, "breakBefore": false,
+            "company": "架空商事株式会社", "period": "2018年4月〜現在", "position": "営業部",
+            "companyOverview": "事業内容：事務用品の卸売", "companyOverviewVisible": true,
+            "fields": [
+              { "id": "c-c1-f1", "label": "業務内容", "body": "既存顧客への提案と受注管理", "visible": true },
+              { "id": "c-c1-f2", "label": "実績", "body": "受注手順を見直し、確認作業を減らした", "visible": true }
+            ]
+          },
+          { "id": "c-skill", "kind": "text", "heading": "経験・スキル", "visible": true, "breakBefore": false, "body": "法人営業\n提案書の作成から受注後の対応まで\n\n表計算\n集計表の作成と更新" },
+          { "id": "c-license", "kind": "text", "heading": "資格", "visible": true, "breakBefore": false, "body": "普通自動車第一種運転免許" },
+          { "id": "c-pr", "kind": "text", "heading": "自己PR", "visible": true, "breakBefore": false, "body": "ここに自己PRを書きます。" }
+        ]
+      }
+    }
+  ]
+}
